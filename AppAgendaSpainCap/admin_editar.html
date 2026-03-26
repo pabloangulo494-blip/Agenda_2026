@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpainCap Agenda - Editar Evento</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline-variant": "#c5c6cf",
+                        "surface-container-high": "#e6e8ed",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#f7dcde",
+                        "on-primary-fixed-variant": "#38466a",
+                        "secondary-fixed": "#ffdad9",
+                        "inverse-on-surface": "#eff1f6",
+                        "tertiary-fixed-dim": "#dac0c2",
+                        "primary-fixed-dim": "#b7c6f0",
+                        "on-error-container": "#93000a",
+                        "outline": "#75777f",
+                        "on-tertiary-fixed-variant": "#544244",
+                        "primary-container": "#0a1a3c",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary-fixed-variant": "#920020",
+                        "surface-bright": "#f7f9fe",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d8dadf",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface": "#f7f9fe",
+                        "tertiary-container": "#26181a",
+                        "on-tertiary-container": "#947f80",
+                        "primary": "#000000",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#dae2ff",
+                        "secondary-container": "#dc2e43",
+                        "on-surface": "#191c20",
+                        "on-primary-fixed": "#0a1a3c",
+                        "tertiary": "#000000",
+                        "surface-tint": "#505e83",
+                        "surface-container-highest": "#e0e2e7",
+                        "secondary": "#b80c2d",
+                        "inverse-surface": "#2d3135",
+                        "on-primary-container": "#7583aa",
+                        "surface-container": "#eceef3",
+                        "on-tertiary-fixed": "#26181a",
+                        "on-background": "#191c20",
+                        "background": "#f7f9fe",
+                        "secondary-fixed-dim": "#ffb3b2",
+                        "on-surface-variant": "#45464e",
+                        "on-secondary-fixed": "#410009",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f2f3f9",
+                        "surface-variant": "#e0e2e7",
+                        "inverse-primary": "#b7c6f0"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="hidden md:flex flex-col h-screen w-64 bg-[#F7F9FE] dark:bg-[#000F31] py-6 px-4 border-r-0 shadow-none z-20">
+<div class="mb-10 px-4">
+<h1 class="text-lg font-black text-[#000F31] dark:text-white tracking-tighter">Gestión SpainCap</h1>
+<p class="text-xs font-semibold uppercase tracking-widest text-slate-500 mt-1">Admin Panel</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Dashboard Tab -->
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Calendario Tab -->
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span>Calendario</span>
+</a>
+<!-- Eventos Tab (Active) -->
+<a class="flex items-center gap-3 text-[#000F31] bg-[#D9DBE0] dark:bg-[#FF4959] dark:text-white rounded-lg px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span>Eventos</span>
+</a>
+<!-- Ajustes Tab -->
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Ajustes</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/20">
+<button class="w-full bg-[#000F31] text-white rounded-lg py-3 font-manrope text-sm font-bold uppercase tracking-wider mb-6 hover:opacity-90 transition-opacity">
+                Nuevo Evento
+            </button>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 h-screen overflow-y-auto bg-surface relative">
+<!-- TopAppBar (Contextual Header) -->
+<header class="sticky top-0 z-10 bg-[#000F31] text-white flex justify-between items-center w-full px-8 py-4 shadow-none">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-xl font-bold tracking-tighter">SpainCap Agenda</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#D9DBE0] hover:text-white transition-colors font-manrope text-sm font-medium tracking-tight" href="#">Anual</a>
+<a class="text-[#D9DBE0] hover:text-white transition-colors font-manrope text-sm font-medium tracking-tight" href="#">Mensual</a>
+<a class="text-[#D9DBE0] hover:text-white transition-colors font-manrope text-sm font-medium tracking-tight" href="#">Semanal</a>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-[#FF4959] cursor-pointer hover:bg-white/10 p-2 rounded-full transition-all" data-icon="print">print</span>
+<span class="material-symbols-outlined text-[#FF4959] cursor-pointer hover:bg-white/10 p-2 rounded-full transition-all" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-[#FF4959] cursor-pointer hover:bg-white/10 p-2 rounded-full transition-all" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<!-- Form Content -->
+<div class="max-w-5xl mx-auto px-8 py-12">
+<div class="flex flex-col gap-2 mb-10">
+<nav class="flex items-center gap-2 text-on-surface-variant text-sm font-medium">
+<a class="hover:text-primary transition-colors" href="#">Eventos</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary">Editar Evento</span>
+</nav>
+<h2 class="text-4xl font-extrabold tracking-tight text-primary">Editar Evento</h2>
+<p class="text-on-surface-variant max-w-2xl">Modifica los detalles del programa formativo o corporativo de SpainCap. Los cambios se reflejarán en tiempo real en la agenda pública.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Main Form Column -->
+<div class="lg:col-span-8 space-y-8">
+<!-- General Info Card -->
+<section class="bg-surface-container-low rounded-xl p-8 space-y-6">
+<div class="space-y-1">
+<label class="block font-manrope text-xs font-semibold uppercase tracking-widest text-on-surface-variant">Nombre del Evento</label>
+<input class="w-full bg-surface-container-lowest border-none outline outline-1 outline-outline-variant/20 rounded-lg p-4 font-body text-primary focus:ring-2 focus:ring-secondary/20 focus:outline-secondary transition-all" type="text" value="M&amp;A Academy SpainCap by Deloitte Jan 20"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1">
+<label class="block font-manrope text-xs font-semibold uppercase tracking-widest text-on-surface-variant">Fecha de Inicio</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">calendar_today</span>
+<input class="w-full bg-surface-container-lowest border-none outline outline-1 outline-outline-variant/20 rounded-lg p-4 pl-12 font-body text-primary focus:ring-2 focus:ring-secondary/20" type="date" value="2024-01-20"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="block font-manrope text-xs font-semibold uppercase tracking-widest text-on-surface-variant">Hora</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">schedule</span>
+<input class="w-full bg-surface-container-lowest border-none outline outline-1 outline-outline-variant/20 rounded-lg p-4 pl-12 font-body text-primary focus:ring-2 focus:ring-secondary/20" type="time" value="09:00"/>
+</div>
+</div>
+</div>
+<div class="space-y-1">
+<label class="block font-manrope text-xs font-semibold uppercase tracking-widest text-on-surface-variant">Descripción del Programa</label>
+<textarea class="w-full bg-surface-container-lowest border-none outline outline-1 outline-outline-variant/20 rounded-lg p-4 font-body text-primary focus:ring-2 focus:ring-secondary/20 focus:outline-secondary transition-all" rows="6">Programa intensivo sobre fusiones y adquisiciones organizado por SpainCap en colaboración con Deloitte. Incluye módulos de valoración, estructuración financiera y casos prácticos reales para profesionales del sector Private Equity &amp; Venture Capital.</textarea>
+</div>
+</section>
+<!-- Location and Logistics -->
+<section class="bg-surface-container-low rounded-xl p-8 space-y-6">
+<div class="space-y-1">
+<label class="block font-manrope text-xs font-semibold uppercase tracking-widest text-on-surface-variant">Ubicación / Sede</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">location_on</span>
+<input class="w-full bg-surface-container-lowest border-none outline outline-1 outline-outline-variant/20 rounded-lg p-4 pl-12 font-body text-primary focus:ring-2 focus:ring-secondary/20" type="text" value="Torre Deloitte, Paseo de la Castellana 77, Madrid"/>
+</div>
+</div>
+<div class="h-48 rounded-lg overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Modern high-rise office building reflection at golden hour in Madrid business district" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2kKaejwxlR-jkjy9H9H9R4mYAYw_GN1CkeFI0L8KIAuhlHu_lWcOz0HDErk2R1aAC8Z33gC7dYWzQR8jb5OXlrRWLls5EEkvII3iuCcY2QdfJ_PTb_o5NDz03mqqwfjHscvOExGMk_AS9dnfd-zl4HZUUPoVI1GMTGLg5c4Sixvatk8tBOJVAm1l5iDDRjwRhtt6ahzIHfckadFyThJt-2pmuFB7KISBvy9-_51nBanGlQA883A6v2YeDNrNi0Hx1IhpVg1JkCA"/>
+</div>
+</section>
+</div>
+<!-- Sidebar Form Column -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Event Status & Category -->
+<section class="bg-surface-container-low rounded-xl p-8 space-y-6">
+<div class="space-y-4">
+<label class="block font-manrope text-xs font-semibold uppercase tracking-widest text-on-surface-variant">Categoría</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 rounded-full bg-[#FFE4E6] text-[#FF4959] text-xs font-bold uppercase tracking-wider">Academy</span>
+<span class="px-4 py-2 rounded-full bg-[#D9DBE0] text-[#000F31] text-xs font-bold uppercase tracking-wider">Formación</span>
+<span class="px-4 py-2 rounded-full bg-[#D9DBE0] text-[#000F31] text-xs font-bold uppercase tracking-wider">M&amp;A</span>
+</div>
+</div>
+<div class="space-y-4 pt-4 border-t border-outline-variant/20">
+<label class="block font-manrope text-xs font-semibold uppercase tracking-widest text-on-surface-variant">Estado de Inscripción</label>
+<div class="flex items-center gap-3">
+<div class="w-12 h-6 bg-[#FF4959] rounded-full relative flex items-center px-1">
+<div class="w-4 h-4 bg-white rounded-full translate-x-6"></div>
+</div>
+<span class="text-sm font-semibold text-primary">Inscripciones Abiertas</span>
+</div>
+</div>
+<div class="space-y-4 pt-4 border-t border-outline-variant/20">
+<label class="block font-manrope text-xs font-semibold uppercase tracking-widest text-on-surface-variant">Organizador Principal</label>
+<div class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-lg outline outline-1 outline-outline-variant/10">
+<img class="w-10 h-10 rounded-md object-cover" data-alt="Corporate logo on glass building entry professional branding" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClwY42FPTamuTY9y93hiOuwFIr-M93Gc-Xu5MZGV_PwpSyBghNyYH_QWjgZR0v07Icd9-ZHI1y3Dnwb5OjLMe2DYRnB3iTEu4q6YZUcPmoLqMDs6o_oux2joKtmPaUYa45lRYGOf-fZynPZjZxLJ4NasRJHkh74SGC-RmNtjQw9stQtsD58wSP_8aZaxyGCWGOl8JkuoA72utfByyrkC5Pz6GlYCoqyzNw4YXl4LccUf7r4YE3S12QC0B8ymcQ0OPcKO4-9wcHPA"/>
+<div>
+<p class="text-sm font-bold text-primary">Deloitte España</p>
+<p class="text-xs text-on-surface-variant">Partner Estratégico</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky Actions -->
+<section class="lg:sticky lg:top-24 space-y-4">
+<button class="w-full bg-[#FF4959] text-white py-4 rounded-lg font-manrope text-sm font-black uppercase tracking-widest shadow-lg shadow-[#FF4959]/20 hover:scale-[1.02] active:scale-95 transition-all">
+                            GUARDAR CAMBIOS
+                        </button>
+<button class="w-full bg-white border border-[#FF4959]/20 text-[#FF4959] py-4 rounded-lg font-manrope text-sm font-black uppercase tracking-widest hover:bg-surface-container-low transition-all">
+                            ELIMINAR EVENTO
+                        </button>
+<button class="w-full text-on-surface-variant py-4 rounded-lg font-manrope text-sm font-semibold uppercase tracking-widest hover:text-primary transition-all">
+                            CANCELAR
+                        </button>
+<div class="bg-surface-container-high/40 p-6 rounded-xl mt-8">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="info">info</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                    Última modificación por <span class="font-bold">Admin_User</span> el 12 de Dic, 2023 a las 14:22. Todos los cambios quedan registrados en el log de auditoría.
+                                </p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Navigation Shell (Suppressed based on Task Focus, but BottomNavBar logic usually applies for mobile apps) -->
+<!-- We prioritize the Form Canvas as per the Shell Visibility & Relevance rule -->
+</body></html>

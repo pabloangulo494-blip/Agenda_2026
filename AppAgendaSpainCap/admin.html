@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#c5c6cf",
+              "surface-container-high": "#e6e8ed",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed": "#f7dcde",
+              "on-primary-fixed-variant": "#38466a",
+              "secondary-fixed": "#ffdad9",
+              "inverse-on-surface": "#eff1f6",
+              "tertiary-fixed-dim": "#dac0c2",
+              "primary-fixed-dim": "#b7c6f0",
+              "on-error-container": "#93000a",
+              "outline": "#75777f",
+              "on-tertiary-fixed-variant": "#544244",
+              "primary-container": "#0a1a3c",
+              "on-tertiary": "#ffffff",
+              "on-secondary-container": "#fffbff",
+              "on-secondary-fixed-variant": "#920020",
+              "surface-bright": "#f7f9fe",
+              "error": "#ba1a1a",
+              "surface-dim": "#d8dadf",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface": "#f7f9fe",
+              "tertiary-container": "#26181a",
+              "on-tertiary-container": "#947f80",
+              "primary": "#000000",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#dae2ff",
+              "secondary-container": "#dc2e43",
+              "on-surface": "#191c20",
+              "on-primary-fixed": "#0a1a3c",
+              "tertiary": "#000000",
+              "surface-tint": "#505e83",
+              "surface-container-highest": "#e0e2e7",
+              "secondary": "#b80c2d",
+              "inverse-surface": "#2d3135",
+              "on-primary-container": "#7583aa",
+              "surface-container": "#eceef3",
+              "on-tertiary-fixed": "#26181a",
+              "on-background": "#191c20",
+              "background": "#f7f9fe",
+              "secondary-fixed-dim": "#ffb3b2",
+              "on-surface-variant": "#45464e",
+              "on-secondary-fixed": "#410009",
+              "on-primary": "#ffffff",
+              "surface-container-low": "#f2f3f9",
+              "surface-variant": "#e0e2e7",
+              "inverse-primary": "#b7c6f0"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="flex flex-col h-screen w-64 border-r-0 bg-[#F7F9FE] dark:bg-[#000F31] py-6 px-4 fixed left-0 top-0">
+<div class="mb-10 px-4">
+<h1 class="text-lg font-black text-[#000F31] dark:text-white tracking-tighter">Gestión SpainCap</h1>
+<p class="text-slate-500 dark:text-slate-400 text-[10px] font-semibold uppercase tracking-widest mt-1">Admin Panel</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 text-[#000F31] bg-[#D9DBE0] dark:bg-[#FF4959] dark:text-white rounded-lg px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                Calendario
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+                Eventos
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Ajustes
+            </a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/20 space-y-4">
+<a class="flex items-center justify-center gap-2 bg-[#FF4959] text-white py-3 rounded-lg font-bold text-sm tracking-tight shadow-lg shadow-[#FF4959]/20 hover:scale-[1.02] active:scale-95 transition-all" href="admin_nuevo.html">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Nuevo Evento
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-xs font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all" href="agenda_anual.html">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+                Ver como Empleado
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-xs font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Cerrar Sesión
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 min-h-screen bg-surface p-8 lg:p-12">
+<!-- Header Section with Clock and Branding -->
+<header class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-4xl font-extrabold text-primary-container tracking-tighter mb-2">Admin Dashboard 2026</h2>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="schedule">schedule</span>
+<span class="text-xs font-bold tracking-widest text-on-surface-variant">MADRID (CET) 14:32</span>
+</div>
+<span class="text-xs text-outline font-medium tracking-wide">Actualizado hace 2 minutos</span>
+</div>
+</div>
+<div class="hidden md:block">
+<div class="h-12 w-32 bg-primary-container flex items-center justify-center rounded-lg">
+<span class="text-white font-black tracking-tighter text-xl italic">Spain<span class="text-secondary">Cap</span></span>
+</div>
+</div>
+</header>
+<!-- Metric Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all hover:bg-surface-container-high cursor-default">
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-4">Total Eventos</p>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-extrabold text-primary-container">142</span>
+<span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded">+12%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all hover:bg-surface-container-high cursor-default">
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-4">Pendientes</p>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-extrabold text-primary-container">08</span>
+<span class="material-symbols-outlined text-secondary" data-icon="pending_actions">pending_actions</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all hover:bg-surface-container-high cursor-default">
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-4">Confirmados</p>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-extrabold text-primary-container">124</span>
+<div class="w-12 h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-[87%] h-full bg-secondary"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all hover:bg-surface-container-high cursor-default">
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-4">Asistentes Est.</p>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-extrabold text-primary-container">3.2k</span>
+<span class="material-symbols-outlined text-outline-variant" data-icon="groups">groups</span>
+</div>
+</div>
+</section>
+<!-- Events Editorial List -->
+<section class="bg-surface-container-low rounded-2xl overflow-hidden p-1">
+<div class="bg-surface-container-lowest rounded-xl">
+<div class="px-8 py-6 border-b border-surface-container flex justify-between items-center">
+<h3 class="font-bold text-lg tracking-tight">Próximos Eventos 2026</h3>
+<div class="flex gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-sm focus:ring-1 focus:ring-secondary/30 w-64 transition-all" placeholder="Buscar evento..." type="text"/>
+</div>
+<button class="bg-surface-container-high p-2 rounded-lg hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low/50">
+<tr>
+<th class="px-8 py-4 text-[10px] font-black uppercase tracking-widest text-outline">Fecha</th>
+<th class="px-8 py-4 text-[10px] font-black uppercase tracking-widest text-outline">Evento</th>
+<th class="px-8 py-4 text-[10px] font-black uppercase tracking-widest text-outline">Ubicación</th>
+<th class="px-8 py-4 text-[10px] font-black uppercase tracking-widest text-outline">Estado</th>
+<th class="px-8 py-4 text-[10px] font-black uppercase tracking-widest text-outline text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Event Row 1 -->
+<tr class="group hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<div class="flex flex-col">
+<span class="text-sm font-extrabold text-primary-container">12 ENE</span>
+<span class="text-[10px] text-outline font-medium uppercase">2026</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="finance">finance</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary-container">Asamblea General Ordinaria</p>
+<p class="text-xs text-outline">Sesión estratégica anual</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-xs font-semibold text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="location_on">location_on</span>
+                                        Hotel Ritz, Madrid
+                                    </span>
+</td>
+<td class="px-8 py-6">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter bg-green-100 text-green-700">Confirmado</span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 rounded-lg text-secondary transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Event Row 2 -->
+<tr class="group hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<div class="flex flex-col">
+<span class="text-sm font-extrabold text-primary-container">05 FEB</span>
+<span class="text-[10px] text-outline font-medium uppercase">2026</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-primary-container/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary-container">Networking Private Equity</p>
+<p class="text-xs text-outline">Encuentro de socios regionales</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-xs font-semibold text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="location_on">location_on</span>
+                                        Sede SpainCap, Madrid
+                                    </span>
+</td>
+<td class="px-8 py-6">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter bg-amber-100 text-amber-700">Pendiente</span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 rounded-lg text-secondary transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Event Row 3 -->
+<tr class="group hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<div class="flex flex-col">
+<span class="text-sm font-extrabold text-primary-container">22 MAR</span>
+<span class="text-[10px] text-outline font-medium uppercase">2026</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary-container">Venture Capital Summit</p>
+<p class="text-xs text-outline">Foro de inversión en startups</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-xs font-semibold text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="location_on">location_on</span>
+                                        Palacio de Congresos, Valencia
+                                    </span>
+</td>
+<td class="px-8 py-6">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter bg-green-100 text-green-700">Confirmado</span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 rounded-lg text-secondary transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-6 flex justify-between items-center border-t border-surface-container">
+<p class="text-xs text-outline font-medium">Mostrando 3 de 142 eventos programados</p>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-low text-primary-container text-xs font-bold rounded-lg hover:bg-surface-container-high transition-colors">Anterior</button>
+<button class="px-4 py-2 bg-primary-container text-white text-xs font-bold rounded-lg hover:scale-105 active:scale-95 transition-all">Siguiente</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Aesthetic Decoration / Footer -->
+<footer class="mt-20 flex justify-between items-center border-t border-outline-variant/10 pt-8 opacity-40">
+<div class="flex items-center gap-8">
+<span class="text-[10px] font-bold uppercase tracking-[0.3em]">Privacy Policy</span>
+<span class="text-[10px] font-bold uppercase tracking-[0.3em]">Service Status: Operational</span>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-[0.3em]">© 2026 SpainCap Infrastructure</p>
+</footer>
+</main>
+</body></html>

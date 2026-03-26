@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpainCap Agenda - Nuevo Evento</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#c5c6cf",
+              "surface-container-high": "#e6e8ed",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed": "#f7dcde",
+              "on-primary-fixed-variant": "#38466a",
+              "secondary-fixed": "#ffdad9",
+              "inverse-on-surface": "#eff1f6",
+              "tertiary-fixed-dim": "#dac0c2",
+              "primary-fixed-dim": "#b7c6f0",
+              "on-error-container": "#93000a",
+              "outline": "#75777f",
+              "on-tertiary-fixed-variant": "#544244",
+              "primary-container": "#0a1a3c",
+              "on-tertiary": "#ffffff",
+              "on-secondary-container": "#fffbff",
+              "on-secondary-fixed-variant": "#920020",
+              "surface-bright": "#f7f9fe",
+              "error": "#ba1a1a",
+              "surface-dim": "#d8dadf",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface": "#f7f9fe",
+              "tertiary-container": "#26181a",
+              "on-tertiary-container": "#947f80",
+              "primary": "#000000",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#dae2ff",
+              "secondary-container": "#dc2e43",
+              "on-surface": "#191c20",
+              "on-primary-fixed": "#0a1a3c",
+              "tertiary": "#000000",
+              "surface-tint": "#505e83",
+              "surface-container-highest": "#e0e2e7",
+              "secondary": "#b80c2d",
+              "inverse-surface": "#2d3135",
+              "on-primary-container": "#7583aa",
+              "surface-container": "#eceef3",
+              "on-tertiary-fixed": "#26181a",
+              "on-background": "#191c20",
+              "background": "#f7f9fe",
+              "secondary-fixed-dim": "#ffb3b2",
+              "on-surface-variant": "#45464e",
+              "on-secondary-fixed": "#410009",
+              "on-primary": "#ffffff",
+              "surface-container-low": "#f2f3f9",
+              "surface-variant": "#e0e2e7",
+              "inverse-primary": "#b7c6f0"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 border-r-0 bg-[#F7F9FE] dark:bg-[#000F31] tonal-shift bg-[#F2F3F9] dark:bg-[#0A1A3C] py-6 px-4">
+<div class="mb-10 px-4">
+<h1 class="text-lg font-black text-[#000F31] dark:text-white uppercase tracking-tighter">SpainCap</h1>
+<p class="text-[10px] font-manrope font-semibold uppercase tracking-widest text-slate-500 mt-1">Admin Panel</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+                Calendario
+            </a>
+<a class="flex items-center gap-3 text-[#000F31] bg-[#D9DBE0] dark:bg-[#FF4959] dark:text-white rounded-lg px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event_note</span>
+                Eventos
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Ajustes
+            </a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/10 pt-4">
+<button class="w-full flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all rounded-lg">
+<span class="material-symbols-outlined">logout</span>
+                Cerrar Sesión
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-y-auto bg-surface">
+<!-- TopAppBar (Simplified for Admin Form Context) -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-8 py-6 bg-surface/80 backdrop-blur-md">
+<div>
+<h2 class="text-2xl font-extrabold tracking-tight text-primary-container">Nuevo Evento</h2>
+<p class="text-sm text-on-surface-variant font-medium">Configura los detalles del próximo encuentro SpainCap</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-primary-container flex items-center justify-center text-white overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="professional portrait of a male executive in a dark suit with clean lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRx_ISHlm2sQLRcRPRHbBaC8V7GKCJQgdXA-jc5NxaK5ehIX0F-N9wSJX6VuXO_Iz7LU0E0iPaKzQSClPzVbYu_LsIN5tgaNlrQUc2elmEAP5POMltRVhG9i8DKy6SfHML-dOyPzBp7XF9oG-CN4t9V04NYcjNQfhgu_GJHqDIiIGxboKILBCAdGcUH5Md6wCYFdQx1Ry9pT0OMHQQRb7NSHb48JbuXFKzFtYLw6QB9ZhnOOUqhlDDNa0Q10iWsXYeU48ukbjByA"/>
+</div>
+</div>
+</header>
+<!-- Form Content -->
+<div class="max-w-5xl w-full mx-auto px-8 pb-20">
+<form class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Main Form Section -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Basic Info Card -->
+<section class="bg-surface-container-low rounded-xl p-8 shadow-sm">
+<div class="flex items-center gap-2 mb-6 text-primary-container">
+<span class="material-symbols-outlined text-lg">edit_document</span>
+<h3 class="font-bold uppercase text-xs tracking-widest">Información Principal</h3>
+</div>
+<div class="space-y-6">
+<div class="group">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 transition-colors group-focus-within:text-secondary-container">Event Title</label>
+<input class="w-full bg-surface-container-lowest border-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-secondary-container rounded-lg px-4 py-3 font-manrope text-base transition-all placeholder:text-outline-variant" placeholder="Ej: Conferencia Anual de M&amp;A 2024" type="text"/>
+</div>
+<div class="group">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 transition-colors group-focus-within:text-secondary-container">Description</label>
+<textarea class="w-full bg-surface-container-lowest border-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-secondary-container rounded-lg px-4 py-3 font-manrope text-base transition-all placeholder:text-outline-variant" placeholder="Describe los objetivos y ponentes del evento..." rows="6"></textarea>
+</div>
+</div>
+</section>
+<!-- Logistics Section -->
+<section class="bg-surface-container-low rounded-xl p-8 shadow-sm">
+<div class="flex items-center gap-2 mb-6 text-primary-container">
+<span class="material-symbols-outlined text-lg">location_on</span>
+<h3 class="font-bold uppercase text-xs tracking-widest">Logística y Ubicación</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="group">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 transition-colors group-focus-within:text-secondary-container">Date</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-secondary-container rounded-lg px-4 py-3 font-manrope text-base transition-all" type="date"/>
+</div>
+</div>
+<div class="group">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 transition-colors group-focus-within:text-secondary-container">Time</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-secondary-container rounded-lg px-4 py-3 font-manrope text-base transition-all" type="time"/>
+</div>
+</div>
+<div class="md:col-span-2 group">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 transition-colors group-focus-within:text-secondary-container">Location</label>
+<div class="flex items-center bg-surface-container-lowest ring-1 ring-outline-variant/30 focus-within:ring-2 focus-within:ring-secondary-container rounded-lg transition-all overflow-hidden">
+<span class="material-symbols-outlined px-4 text-outline">map</span>
+<input class="w-full border-none bg-transparent py-3 pr-4 focus:ring-0 font-manrope text-base placeholder:text-outline-variant" placeholder="Madrid, Calle Serrano 24 / Online (Zoom)" type="text"/>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar Form Section -->
+<aside class="lg:col-span-4 space-y-8">
+<!-- Classification Card -->
+<section class="bg-surface-container-low rounded-xl p-8 shadow-sm">
+<div class="flex items-center gap-2 mb-6 text-primary-container">
+<span class="material-symbols-outlined text-lg">category</span>
+<h3 class="font-bold uppercase text-xs tracking-widest">Clasificación</h3>
+</div>
+<div class="space-y-4">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Type</label>
+<div class="space-y-3">
+<label class="flex items-center p-3 rounded-lg border-none bg-surface-container-lowest ring-1 ring-outline-variant/20 hover:ring-secondary-container/50 cursor-pointer transition-all">
+<input checked="" class="text-secondary-container focus:ring-secondary-container border-outline-variant" name="event_type" type="radio"/>
+<span class="ml-3 font-manrope text-sm font-semibold">Corporate</span>
+</label>
+<label class="flex items-center p-3 rounded-lg border-none bg-surface-container-lowest ring-1 ring-outline-variant/20 hover:ring-secondary-container/50 cursor-pointer transition-all">
+<input class="text-secondary-container focus:ring-secondary-container border-outline-variant" name="event_type" type="radio"/>
+<span class="ml-3 font-manrope text-sm font-semibold">Training</span>
+</label>
+<label class="flex items-center p-3 rounded-lg border-none bg-surface-container-lowest ring-1 ring-outline-variant/20 hover:ring-secondary-container/50 cursor-pointer transition-all">
+<input class="text-secondary-container focus:ring-secondary-container border-outline-variant" name="event_type" type="radio"/>
+<span class="ml-3 font-manrope text-sm font-semibold">M&amp;A</span>
+</label>
+</div>
+</div>
+</section>
+<!-- Banner/Media Section -->
+<section class="bg-surface-container-low rounded-xl p-8 shadow-sm">
+<div class="flex items-center gap-2 mb-6 text-primary-container">
+<span class="material-symbols-outlined text-lg">image</span>
+<h3 class="font-bold uppercase text-xs tracking-widest">Imagen de Portada</h3>
+</div>
+<div class="aspect-video w-full rounded-lg bg-surface-container-highest border-2 border-dashed border-outline-variant/50 flex flex-col items-center justify-center p-4 text-center cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-4xl text-outline mb-2">upload_file</span>
+<p class="text-xs font-bold uppercase tracking-tighter text-on-surface-variant">Subir Imagen</p>
+<p class="text-[10px] text-outline mt-1">PNG, JPG hasta 5MB (16:9)</p>
+</div>
+</section>
+<!-- Actions -->
+<div class="flex flex-col gap-3 pt-4">
+<button class="w-full bg-[#FF4959] hover:bg-[#E03E4C] text-white font-manrope font-extrabold text-sm uppercase tracking-widest py-4 rounded-lg shadow-lg shadow-secondary-container/20 transition-all active:scale-95" type="submit">
+                            PUBLICAR EVENTO
+                        </button>
+<button class="w-full bg-surface-container-lowest hover:bg-surface-container-high text-on-surface-variant font-manrope font-bold text-sm uppercase tracking-widest py-4 rounded-lg transition-all border border-outline-variant/20 active:scale-95" type="button">
+                            CANCELAR
+                        </button>
+</div>
+</aside>
+</form>
+</div>
+<!-- Floating Mobile Nav (Suppressed based on rules for form/task focus, but keeping structure for mobile responsiveness if needed) -->
+</main>
+</body></html>

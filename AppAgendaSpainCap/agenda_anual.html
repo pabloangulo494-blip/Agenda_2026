@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpainCap Agenda - Employee Dashboard 2026</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        @media (max-width: 1280px) {
+            .editorial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .editorial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline-variant": "#c5c6cf",
+                        "surface-container-high": "#e6e8ed",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#f7dcde",
+                        "on-primary-fixed-variant": "#38466a",
+                        "secondary-fixed": "#ffdad9",
+                        "inverse-on-surface": "#eff1f6",
+                        "tertiary-fixed-dim": "#dac0c2",
+                        "primary-fixed-dim": "#b7c6f0",
+                        "on-error-container": "#93000a",
+                        "outline": "#75777f",
+                        "on-tertiary-fixed-variant": "#544244",
+                        "primary-container": "#0a1a3c",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary-fixed-variant": "#920020",
+                        "surface-bright": "#f7f9fe",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d8dadf",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface": "#f7f9fe",
+                        "tertiary-container": "#26181a",
+                        "on-tertiary-container": "#947f80",
+                        "primary": "#000000",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#dae2ff",
+                        "secondary-container": "#dc2e43",
+                        "on-surface": "#191c20",
+                        "on-primary-fixed": "#0a1a3c",
+                        "tertiary": "#000000",
+                        "surface-tint": "#505e83",
+                        "surface-container-highest": "#e0e2e7",
+                        "secondary": "#b80c2d",
+                        "inverse-surface": "#2d3135",
+                        "on-primary-container": "#7583aa",
+                        "surface-container": "#eceef3",
+                        "on-tertiary-fixed": "#26181a",
+                        "on-background": "#191c20",
+                        "background": "#f7f9fe",
+                        "secondary-fixed-dim": "#ffb3b2",
+                        "on-surface-variant": "#45464e",
+                        "on-secondary-fixed": "#410009",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f2f3f9",
+                        "surface-variant": "#e0e2e7",
+                        "inverse-primary": "#b7c6f0"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 bg-[#F7F9FE] dark:bg-[#000F31] py-6 px-4 fixed left-0 top-0 z-50">
+<div class="mb-10 flex items-center gap-3 px-2">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center text-white font-black text-xl">S</div>
+<div>
+<h2 class="text-lg font-black text-[#000F31] dark:text-white leading-tight">Gestión SpainCap</h2>
+<p class="text-[10px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">Admin Panel</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-4 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-4 text-[#000F31] bg-[#D9DBE0] dark:bg-[#FF4959] dark:text-white rounded-lg px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest transition-all" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span>Calendario</span>
+</a>
+<a class="flex items-center gap-4 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span>Eventos</span>
+</a>
+<a class="flex items-center gap-4 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Ajustes</span>
+</a>
+</nav>
+<div class="mt-auto pt-6">
+<button class="w-full bg-secondary-container text-white py-4 rounded-xl font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 hover:opacity-90 transition-opacity mb-6">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+                Nuevo Evento
+            </button>
+<a class="flex items-center gap-4 text-slate-500 dark:text-slate-400 px-4 py-3 font-manrope text-sm font-semibold uppercase tracking-widest hover:bg-[#D9DBE0] dark:hover:bg-[#0A1A3C] transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-[#000F31] dark:bg-[#000F31] flex justify-between items-center w-full px-8 py-4 sticky top-0 z-40">
+<div class="flex items-center gap-12">
+<span class="text-xl font-bold text-white tracking-tighter">SpainCap Agenda</span>
+<nav class="hidden lg:flex items-center gap-8">
+<a class="font-manrope text-sm font-medium tracking-tight text-white border-b-2 border-[#FF4959] pb-1" href="#">Anual</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-[#D9DBE0] hover:text-white transition-colors" href="#">Mensual</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-[#D9DBE0] hover:text-white transition-colors" href="#">Semanal</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<a class="bg-[#FF4959] text-white px-5 py-2 rounded font-bold text-[10px] uppercase tracking-widest hover:bg-opacity-90 transition-all flex items-center gap-2" href="imprimir.html">
+<span class="material-symbols-outlined text-sm">print</span>
+                    IMPRIMIR AGENDA
+                </a>
+<div class="flex items-center gap-4 text-white">
+<span class="material-symbols-outlined cursor-pointer hover:bg-white/10 p-2 rounded-full transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-white/10 p-2 rounded-full transition-colors">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Content Body -->
+<section class="flex-1 p-8 space-y-12 max-w-[1600px] mx-auto w-full">
+<!-- Hero Title / Header -->
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-secondary font-bold tracking-widest text-xs uppercase">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                    Madrid, España
+                </div>
+<h1 class="text-6xl font-extrabold text-[#000F31] tracking-tighter leading-none">Visión Anual 2026</h1>
+<p class="text-on-surface-variant max-w-2xl text-lg font-medium">Consulte el calendario estratégico de eventos y hitos corporativos previstos para el ejercicio fiscal 2026.</p>
+</div>
+<!-- 4-Quarter Grid Layout -->
+<div class="space-y-16">
+<!-- Q1 -->
+<div>
+<h2 class="text-xs font-black uppercase tracking-[0.2em] text-slate-400 mb-8 flex items-center gap-4">
+                        Primer Trimestre
+                        <span class="h-px flex-1 bg-surface-container-high"></span>
+</h2>
+<div class="editorial-grid">
+<!-- Enero -->
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-highest transition-colors space-y-4 border-l-4 border-secondary">
+<h3 class="font-bold text-xl text-[#000F31]">Enero</h3>
+<ul class="space-y-3">
+<li class="text-sm font-semibold flex gap-2"><span class="text-secondary">08</span> Kick-off Anual 2026</li>
+<li class="text-sm font-semibold flex gap-2"><span class="text-secondary">22</span> Asamblea de Capital</li>
+</ul>
+</div>
+<!-- Febrero -->
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-highest transition-colors space-y-4">
+<h3 class="font-bold text-xl text-[#000F31]">Febrero</h3>
+<ul class="space-y-3">
+<li class="text-sm font-semibold flex gap-2"><span class="text-slate-400">12</span> Workshop M&amp;A Madrid</li>
+<li class="text-sm font-semibold flex gap-2"><span class="text-slate-400">25</span> Networking Dinner</li>
+</ul>
+</div>
+<!-- Marzo -->
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-highest transition-colors space-y-4">
+<h3 class="font-bold text-xl text-[#000F31]">Marzo</h3>
+<ul class="space-y-3">
+<li class="text-sm font-semibold flex gap-2"><span class="text-slate-400">05</span> Auditoría Q1</li>
+<li class="text-sm font-semibold flex gap-2"><span class="text-slate-400">19</span> Investor Day</li>
+</ul>
+</div>
+<!-- Placeholder/Summary Q1 Card -->
+<div class="relative overflow-hidden rounded-xl bg-primary-container p-6 text-white group">
+<div class="relative z-10 space-y-2">
+<p class="text-[10px] font-black uppercase tracking-widest opacity-60">Resumen Q1</p>
+<p class="text-2xl font-extrabold">6 Eventos Clave</p>
+<p class="text-xs opacity-80 leading-relaxed">Foco en planificación estratégica y captación de fondos inicial.</p>
+</div>
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container to-secondary opacity-20 transition-transform duration-500 group-hover:scale-110"></div>
+</div>
+</div>
+</div>
+<!-- Q2 -->
+<div>
+<h2 class="text-xs font-black uppercase tracking-[0.2em] text-slate-400 mb-8 flex items-center gap-4">
+                        Segundo Trimestre
+                        <span class="h-px flex-1 bg-surface-container-high"></span>
+</h2>
+<div class="editorial-grid">
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-highest transition-colors space-y-4">
+<h3 class="font-bold text-xl text-[#000F31]">Abril</h3>
+<ul class="space-y-3">
+<li class="text-sm font-semibold flex gap-2"><span class="text-slate-400">14</span> Cierre Trimestral</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-highest transition-colors space-y-4 border-l-4 border-secondary">
+<h3 class="font-bold text-xl text-[#000F31]">Mayo</h3>
+<ul class="space-y-3">
+<li class="text-sm font-semibold flex gap-2"><span class="text-secondary">10</span> Summit Tech Capital</li>
+<li class="text-sm font-semibold flex gap-2"><span class="text-secondary">28</span> Gala Solidaria</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-highest transition-colors space-y-4">
+<h3 class="font-bold text-xl text-[#000F31]">Junio</h3>
+<ul class="space-y-3">
+<li class="text-sm font-semibold flex gap-2"><span class="text-slate-400">15</span> Revisión de Riesgos</li>
+</ul>
+</div>
+<div class="bg-surface-container-low flex items-center justify-center rounded-xl p-6">
+<div class="text-center">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-2">trending_up</span>
+<p class="text-xs font-bold uppercase tracking-tight text-[#000F31]">Pico de Actividad</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Q3 -->
+<div>
+<h2 class="text-xs font-black uppercase tracking-[0.2em] text-slate-400 mb-8 flex items-center gap-4">
+                        Tercer Trimestre
+                        <span class="h-px flex-1 bg-surface-container-high"></span>
+</h2>
+<div class="editorial-grid">
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-highest transition-colors space-y-4">
+<h3 class="font-bold text-xl text-[#000F31]">Julio</h3>
+<ul class="space-y-3">
+<li class="text-sm font-semibold flex gap-2"><span class="text-slate-400">07</span> Portfolio Meeting</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-highest transition-colors space-y-4">
+<h3 class="font-bold text-xl text-[#000F31]">Agosto</h3>
+<p class="text-xs font-bold text-slate-500 uppercase">Receso Estival Corporativo</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-highest transition-colors space-y-4">
+<h3 class="font-bold text-xl text-[#000F31]">Septiembre</h3>
+<ul class="space-y-3">
+<li class="text-sm font-semibold flex gap-2"><span class="text-slate-400">10</span> Re-kickoff Q4</li>
+<li class="text-sm font-semibold flex gap-2"><span class="text-slate-400">24</span> Foro de Innovación</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-dashed border-outline-variant flex flex-col justify-center">
+<p class="text-xs italic text-slate-500">Sin eventos adicionales confirmados.</p>
+</div>
+</div>
+</div>
+<!-- Q4 -->
+<div>
+<h2 class="text-xs font-black uppercase tracking-[0.2em] text-slate-400 mb-8 flex items-center gap-4">
+                        Cuarto Trimestre
+                        <span class="h-px flex-1 bg-surface-container-high"></span>
+</h2>
+<div class="editorial-grid">
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-highest transition-colors space-y-4">
+<h3 class="font-bold text-xl text-[#000F31]">Octubre</h3>
+<ul class="space-y-3">
+<li class="text-sm font-semibold flex gap-2"><span class="text-slate-400">12</span> Board Dinner</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-highest transition-colors space-y-4">
+<h3 class="font-bold text-xl text-[#000F31]">Noviembre</h3>
+<ul class="space-y-3">
+<li class="text-sm font-semibold flex gap-2"><span class="text-slate-400">05</span> Presupuestos 2027</li>
+<li class="text-sm font-semibold flex gap-2"><span class="text-slate-400">22</span> ESG Assessment</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-highest transition-colors space-y-4 border-l-4 border-secondary">
+<h3 class="font-bold text-xl text-[#000F31]">Diciembre</h3>
+<ul class="space-y-3">
+<li class="text-sm font-semibold flex gap-2"><span class="text-secondary">15</span> Annual Gala Dinner</li>
+<li class="text-sm font-semibold flex gap-2"><span class="text-secondary">22</span> Cierre Anual</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl relative overflow-hidden flex flex-col justify-center">
+<div class="relative z-10">
+<p class="text-3xl font-black text-secondary leading-none">2027</p>
+<p class="text-[10px] font-bold uppercase text-[#000F31]">Próximo Ciclo</p>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-8xl text-slate-200 opacity-50">calendar_add_on</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Section -->
+<footer class="mt-20 pt-8 border-t border-surface-container-highest flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 bg-[#000F31] rounded flex items-center justify-center text-white text-[10px] font-bold">SC</span>
+<span class="text-sm font-bold text-[#000F31]">SpainCap Agenda © 2026</span>
+</div>
+<div class="flex gap-8 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+<a class="hover:text-secondary transition-colors" href="#">Política de Privacidad</a>
+<a class="hover:text-secondary transition-colors" href="#">Términos de Uso</a>
+<a class="hover:text-secondary transition-colors" href="#">Soporte IT</a>
+</div>
+<div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                    Madrid, Spain
+                </div>
+</footer>
+</section>
+</main>
+</body></html>
